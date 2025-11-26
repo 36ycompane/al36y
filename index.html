@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+   <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرئيسية | Home</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+               <a href="index.html">الرئيسية | Home</a> |
+  <a href="register.html">التسجيل | Register</a> |
+  <a href="menu.html">قائمة الطعام | Menu</a> |
+ <a href="cart.html"> سلة طلباتي|cart|
+  <a href="offers.html">العروض  | Offers</a> |
+  <a href="checkout.html">إتمام الطلب | Checkout</a> |
+  <a href="profile.html">الملف الشخصي | Profile</a> |
+  <a href="contact.html">اتصل بنا | Contact</a> |
+  <a href="about.html">من نحن | About</a>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>مرحبا بكم في مطعمنا | Welcome to Our Restaurant</h1>
+
+        <form id="nameForm">
+            <fieldset>
+                <legend>أدخل اسمك | Enter Your Name</legend>
+                <label for="username">من فضلك أدخل اسمك: | Please enter your name:</label><br />
+                <input type="text" id="username" name="username" required />
+                <button type="submit">إرسال | Submit</button>
+            </fieldset>
+        </form>
+
+        <p id="welcomeMessage"></p>
+    </main>
+
+    <footer>
+        <!-- Add any footer content here, e.g., copyright or links -->
+    </footer>
+
+    <script>
+        const form = document.getElementById('nameForm');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('username').value.trim();
+            if(name){
+                welcomeMessage.textContent = `مرحباً ${name}! أهلاً بك في مطعمنا. | Hello ${name}! Welcome to our Restaurant.`;
+            }
+        });
+    </script>
+</body>
+</html>

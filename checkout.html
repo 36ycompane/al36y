@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8" />
+    <title>إتمام الطلب | Checkout</title>
+</head>
+<body>
+<nav>
+  
+<a href="index.html">الرئيسية | Home</a></li>
+                <a href="register.html">التسجيل | Register</a></li>
+                <a href="menu.html">قائمة الطعام | Menu</a></li>
+                <a href="offers.html">العروض | Offers</a></li>
+                <a href="cart.html">سلة الطلبات | Cart</a></li>
+                <a href="checkout.html">إتمام الطلب | Checkout</a></li>
+                <a href="profile.html">الملف الشخصي | Profile</a></li>
+                <a href="contact.html">اتصل بنا | Contact</a></li>
+                <a href="about.html">من نحن | About</a></li>
+</nav>
+<hr />
+
+<h1>إتمام الطلب | Checkout</h1>
+
+<form id="checkoutForm">
+    <label for="discountCode">رمز الخصم | Discount Code:</label>
+    <input type="text" id="discountCode" name="discountCode" placeholder="أدخل الرمز هنا" />
+
+    <button type="submit">تأكيد الطلب | Confirm Order</button>
+</form>
+
+<p id="message"></p>
+
+<script>
+    document.getElementById('checkoutForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        const code = document.getElementById('discountCode').value.trim().toUpperCase();
+        const message = document.getElementById('message');
+        if(code === 'KABSA20'){
+            message.textContent = 'تم قبول رمز الخصم 20٪! شكراً لطلبكم. | Discount code accepted 20%! Thank you for your order.';
+            message.style.color = 'green';
+        } else if(code === ''){
+            message.textContent = 'لم يتم إدخال رمز خصم. | No discount code entered.';
+            message.style.color = 'orange';
+        } else {
+            message.textContent = 'رمز الخصم غير صالح. | Invalid discount code.';
+            message.style.color = 'red';
+        }
+    });
+</script>
+</body>
+</html>
